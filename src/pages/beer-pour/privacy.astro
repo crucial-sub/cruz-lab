@@ -1,0 +1,116 @@
+---
+// 맥주 따르기 앱의 개인정보 처리방침 /beer-pour/privacy
+// - App Store Connect의 '개인정보 처리방침 URL'에 넣는 주소다(App Review Guidelines 5.1.1 (i)).
+// - 본문은 앱 안 글(beer-pour 저장소 apps/mobile/src/settings/legal.ts의 PRIVACY_POLICY)을 글자 그대로 옮긴 것이다.
+//   두 저장소가 달라 자동으로 맞출 수 없다. 앱 글을 고치면 이 파일도 같은 글로 고친다.
+// - 제목만 앱 이름을 붙인다. 앱 밖에서는 어느 앱의 방침인지 알려야 한다.
+// - 맨 아래 줄은 이 웹 페이지의 일이다(블로그 틀의 익명 방문 수 세기, 소개 페이지와 같은 글). 앱의 일이 아니다.
+// - 미리 만든다(prerender). 글 데이터를 읽지 않는다.
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const TITLE = '맥주 따르기 개인정보 처리방침';
+const EFFECTIVE = '2026년 12월 16일';
+
+// legal.ts의 sections와 같은 차례, 같은 글
+const SECTIONS = [
+  {
+    heading: '모으는 정보',
+    body: '이 앱은 이름, 이메일, 위치 같은 개인정보를 모으지 않습니다. 회원 가입이 없습니다.',
+  },
+  {
+    heading: '폰 안에 두는 정보',
+    body:
+      '따른 잔의 기록(점수, 따르는 동안의 움직임, 내 잔 그림)과 설정(진동, 안내, 붓는 종류)을 폰 안에 저장합니다. ' +
+      '움직임 기록에는 따르는 동안 폰을 기울인 값과 붓는 세기가 들어 있습니다. ' +
+      '내 잔 그림은 내놓은 잔을 그린 작은 그림 파일입니다. 이 앱은 이 정보를 폰 밖으로 보내지 않습니다.',
+  },
+  {
+    heading: 'iCloud 백업',
+    body:
+      '폰에서 iCloud 백업을 켜 두었다면, 이 기록과 설정도 Apple의 iCloud 백업에 함께 들어갑니다. ' +
+      '이 백업은 Apple 계정으로 관리됩니다. 개발자는 이 백업을 볼 수 없습니다.',
+  },
+  {
+    heading: '움직임 센서',
+    body: '폰을 잔처럼 기울여 따르려고 폰의 움직임 센서를 씁니다. 센서 값은 게임을 움직이는 데에만 씁니다.',
+  },
+  {
+    heading: '밖으로 보내지 않음',
+    body: '이 앱은 인터넷으로 정보를 보내지 않습니다. 광고와 사용 분석 도구가 없습니다. 다른 회사에 정보를 주지 않습니다.',
+  },
+  {
+    heading: '지우는 방법',
+    body: '앱을 지우면 폰 안의 기록과 설정이 모두 지워집니다.',
+  },
+  {
+    heading: '바뀔 때',
+    body: '이 방침이 바뀌면 앱 업데이트로 알립니다.',
+  },
+  {
+    heading: '문의',
+    body: '이 방침에 대해 궁금한 점은 crusub0306@gmail.com으로 보내 주세요.',
+  },
+];
+---
+
+<BaseLayout title={TITLE} description="맥주 따르기 iPhone 앱의 개인정보 처리방침">
+  <article class="legal" aria-labelledby="legal-title">
+    <header>
+      <h1 id="legal-title">{TITLE}</h1>
+      <p class="legal-meta">시행일: {EFFECTIVE}</p>
+    </header>
+
+    {
+      SECTIONS.map((section) => (
+        <section class="legal-section">
+          <h2>{section.heading}</h2>
+          <p>{section.body}</p>
+        </section>
+      ))
+    }
+
+    <p class="legal-meta">
+      <a href="/beer-pour/support">맥주 따르기 지원</a>
+    </p>
+    <p class="legal-meta">이 웹 페이지는 쿠키·개인정보 없이 익명 방문 수를 셉니다.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: var(--leading-heading);
+    word-break: keep-all;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  p {
+    margin: 0;
+    word-break: keep-all;
+  }
+  .legal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .legal-meta {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+  header .legal-meta {
+    margin-top: 0.5rem;
+  }
+</style>

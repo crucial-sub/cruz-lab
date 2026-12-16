@@ -1,0 +1,84 @@
+---
+// 맥주 따르기 앱의 지원 페이지 /beer-pour/support
+// - App Store Connect의 '지원 URL'에 넣는 주소다. Apple은 이 페이지에 실제 연락처가 있어야 한다고 한다
+//   (App Store Connect 도움말 'Platform version information'의 Support URL).
+// - 글은 2026-12-16 사용자가 고른 '짧은 안'이다(소개 한 줄, 문의, 개인정보). 자주 묻는 질문은 넣지 않았다.
+// - 문의 이메일은 앱 처리방침의 '문의' 절과 같은 공개 주소다.
+// - 맨 아래 줄은 이 웹 페이지의 일이다(블로그 틀의 익명 방문 수 세기, 소개 페이지와 같은 글).
+// - 미리 만든다(prerender). 글 데이터를 읽지 않는다.
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const TITLE = '맥주 따르기 지원';
+const CONTACT_EMAIL = 'crusub0306@gmail.com';
+---
+
+<BaseLayout title={TITLE} description="맥주 따르기 iPhone 앱의 지원과 문의">
+  <article class="support" aria-labelledby="support-title">
+    <header>
+      <h1 id="support-title">{TITLE}</h1>
+      <p class="support-lead">
+        맥주 따르기는 폰을 잔처럼 들고 기울여 맥주를 따르는 iPhone 게임입니다.
+      </p>
+    </header>
+
+    <section class="support-section">
+      <h2>문의</h2>
+      <p>
+        앱에 대한 질문, 문제 신고, 바라는 점은 <a href={`mailto:${CONTACT_EMAIL}`}
+          >{CONTACT_EMAIL}</a
+        >으로 보내 주세요. 기기 모델과 iOS 버전을 함께 적어 주시면 문제를 더 빨리 찾을 수 있습니다.
+      </p>
+    </section>
+
+    <section class="support-section">
+      <h2>개인정보</h2>
+      <p>
+        이 앱은 개인정보를 모으지 않습니다. 자세한 내용은 <a href="/beer-pour/privacy"
+          >개인정보 처리방침</a
+        >을 보세요.
+      </p>
+    </section>
+
+    <p class="support-meta">이 웹 페이지는 쿠키·개인정보 없이 익명 방문 수를 셉니다.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .support {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    line-height: var(--leading-heading);
+    word-break: keep-all;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  p {
+    margin: 0;
+    word-break: keep-all;
+  }
+  .support-lead {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+  }
+  .support-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .support-meta {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+  }
+</style>
