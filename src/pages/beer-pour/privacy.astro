@@ -1,5 +1,7 @@
 ---
-// 맥주 따르기 앱의 개인정보 처리방침 /beer-pour/privacy
+// GADEUK(맥주 따르기) 앱의 개인정보 처리방침 /beer-pour/privacy
+// - 앱 이름은 2026-12-17 사용자가 정한 GADEUK이다(한국말 '가득'). App Store 이름은 'GADEUK: 맥주 따르기'다.
+//   주소의 beer-pour는 앱 저장소 이름이라 그대로 둔다. App Store Connect가 이 주소를 쓰므로 바꾸지 않는다.
 // - App Store Connect의 '개인정보 처리방침 URL'에 넣는 주소다(App Review Guidelines 5.1.1 (i)).
 // - 본문은 앱 안 글(beer-pour 저장소 apps/mobile/src/settings/legal.ts의 PRIVACY_POLICY)을 글자 그대로 옮긴 것이다.
 //   두 저장소가 달라 자동으로 맞출 수 없다. 앱 글을 고치면 이 파일도 같은 글로 고친다.
@@ -10,7 +12,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const TITLE = '맥주 따르기 개인정보 처리방침';
+const TITLE = 'GADEUK 개인정보 처리방침';
 const EFFECTIVE = '2026년 12월 16일';
 
 // legal.ts의 sections와 같은 차례, 같은 글
@@ -55,7 +57,7 @@ const SECTIONS = [
 ];
 ---
 
-<BaseLayout title={TITLE} description="맥주 따르기 iPhone 앱의 개인정보 처리방침">
+<BaseLayout title={TITLE} description="GADEUK(맥주 따르기) iPhone 앱의 개인정보 처리방침">
   <article class="legal" aria-labelledby="legal-title">
     <header>
       <h1 id="legal-title">{TITLE}</h1>
@@ -72,7 +74,7 @@ const SECTIONS = [
     }
 
     <p class="legal-meta">
-      <a href="/beer-pour/support">맥주 따르기 지원</a>
+      <a href="/beer-pour/support">GADEUK 지원</a>
     </p>
     <p class="legal-meta">이 웹 페이지는 쿠키·개인정보 없이 익명 방문 수를 셉니다.</p>
   </article>
