@@ -1,5 +1,7 @@
 ---
-// 맥주 따르기 앱의 지원 페이지 /beer-pour/support
+// GADEUK(맥주 따르기) 앱의 지원 페이지 /beer-pour/support
+// - 앱 이름은 2026-12-17 사용자가 정한 GADEUK이다(한국말 '가득'). App Store 이름은 'GADEUK: 맥주 따르기'다.
+//   주소의 beer-pour는 앱 저장소 이름이라 그대로 둔다. App Store Connect가 이 주소를 쓰므로 바꾸지 않는다.
 // - App Store Connect의 '지원 URL'에 넣는 주소다. Apple은 이 페이지에 실제 연락처가 있어야 한다고 한다
 //   (App Store Connect 도움말 'Platform version information'의 Support URL).
 // - 글은 2026-12-16 사용자가 고른 '짧은 안'이다(소개 한 줄, 문의, 개인정보). 자주 묻는 질문은 넣지 않았다.
@@ -10,16 +12,16 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const TITLE = '맥주 따르기 지원';
+const TITLE = 'GADEUK 지원';
 const CONTACT_EMAIL = 'crusub0306@gmail.com';
 ---
 
-<BaseLayout title={TITLE} description="맥주 따르기 iPhone 앱의 지원과 문의">
+<BaseLayout title={TITLE} description="GADEUK(맥주 따르기) iPhone 앱의 지원과 문의">
   <article class="support" aria-labelledby="support-title">
     <header>
       <h1 id="support-title">{TITLE}</h1>
       <p class="support-lead">
-        맥주 따르기는 폰을 잔처럼 들고 기울여 맥주를 따르는 iPhone 게임입니다.
+        GADEUK(가득)은 폰을 잔처럼 들고 기울여 맥주를 따르는 iPhone 게임입니다.
       </p>
     </header>
 
