@@ -3,6 +3,8 @@
 // - 앱 이름은 2026-12-17 사용자가 정한 GADEUK이다(한국말 '가득'). App Store 이름은 'GADEUK: 맥주 따르기'다.
 //   주소의 beer-pour는 앱 저장소 이름이라 그대로 둔다. App Store Connect가 이 주소를 쓰므로 바꾸지 않는다.
 // - App Store Connect의 '개인정보 처리방침 URL'에 넣는 주소다(App Review Guidelines 5.1.1 (i)).
+// - 2026-12-17부터 Google Play Console의 처리방침 주소로도 쓴다(안드로이드 출시, beer-pour 계획 15 Task 4).
+//   방침 하나가 두 폰을 다루므로 검색용 설명에 기기 이름(iPhone)을 쓰지 않는다.
 // - 본문은 앱 안 글(beer-pour 저장소 apps/mobile/src/settings/legal.ts의 PRIVACY_POLICY)을 글자 그대로 옮긴 것이다.
 //   두 저장소가 달라 자동으로 맞출 수 없다. 앱 글을 고치면 이 파일도 같은 글로 고친다.
 // - 제목만 앱 이름을 붙인다. 앱 밖에서는 어느 앱의 방침인지 알려야 한다.
@@ -13,7 +15,8 @@ export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const TITLE = 'GADEUK 개인정보 처리방침';
-const EFFECTIVE = '2026년 12월 16일';
+// 시행일은 글을 고친 날이다. 2026-12-17: Google 백업 절을 더했다(legal.ts와 같은 날)
+const EFFECTIVE = '2026년 12월 17일';
 
 // legal.ts의 sections와 같은 차례, 같은 글
 const SECTIONS = [
@@ -33,6 +36,14 @@ const SECTIONS = [
     body:
       '폰에서 iCloud 백업을 켜 두었다면, 이 기록과 설정도 Apple의 iCloud 백업에 함께 들어갑니다. ' +
       '이 백업은 Apple 계정으로 관리됩니다. 개발자는 이 백업을 볼 수 없습니다.',
+  },
+  // 안드로이드 자동 백업(2026-12-17 추가). 까닭과 근거는 legal.ts의 같은 절 주석에 있다
+  {
+    heading: 'Google 백업',
+    body:
+      '안드로이드 폰에서 Google 백업을 켜 두었다면, 이 기록과 설정도 Google 계정의 백업(Google Drive)에 함께 들어갑니다. ' +
+      '앱을 지웠다가 다시 설치하면 이 백업에서 기록과 설정이 돌아올 수 있습니다. ' +
+      '이 백업은 Google 계정으로 관리됩니다. 개발자는 이 백업을 볼 수 없습니다.',
   },
   {
     heading: '움직임 센서',
@@ -57,7 +68,7 @@ const SECTIONS = [
 ];
 ---
 
-<BaseLayout title={TITLE} description="GADEUK(맥주 따르기) iPhone 앱의 개인정보 처리방침">
+<BaseLayout title={TITLE} description="GADEUK(맥주 따르기) 앱의 개인정보 처리방침">
   <article class="legal" aria-labelledby="legal-title">
     <header>
       <h1 id="legal-title">{TITLE}</h1>
